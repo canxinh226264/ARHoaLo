@@ -283,36 +283,38 @@ body.no-camera {
 .wayfind .row { display: flex; justify-content: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .wayfind .btn { font-size: var(--s-body); min-height: 44px; padding: 6px 18px; }
 .wayfind .btn--ghost { min-height: 44px; }
-/* dẫn đường: một dòng gọn, không khung; chữ và nút xanh lá sáng kiểu màn hình kính Rokid */
+/*
+ * dẫn đường kiểu màn hình kính Rokid: một màu xanh lá, chỉ có nét mảnh và chữ phát sáng,
+ * không khối màu đặc, không khung. Viền tối 1px ở mép nét và chữ (không phải nền)
+ * để vẫn đọc được trên trời sáng.
+ */
 .wayfind.wayfind--compact {
   --hud-green: #3cf57a;
-  --hud-green-ink: #00331a; /* chữ trên nút xanh lá */
+  --hud-edge: rgba(0, 30, 15, 0.85);
+  --hud-glow: rgba(60, 245, 122, 0.45);
   display: flex; align-items: center; justify-content: center; gap: 10px;
   width: max-content; max-width: calc(100% - 28px); padding: 0; border-radius: 0;
   background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
   text-align: left; pointer-events: none;
+  color: var(--hud-green);
+  text-shadow: 0 0 1px var(--hud-edge), 0 1px 1px rgba(0, 30, 15, 0.5), 0 0 8px var(--hud-glow);
 }
 .wayfind--compact .wayfind__text {
   flex: 0 1 auto; min-width: 0; color: var(--hud-green);
-  font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: 0.005em;
-  /* chỉ một viền tối rất mảnh ở mép chữ (không phải nền) để chữ không mất trên trời sáng */
-  text-shadow: 0 0 1px rgba(0, 30, 15, 0.9), 0 1px 1px rgba(0, 30, 15, 0.6);
+  font-size: 19px; font-weight: 500; line-height: 1.25; letter-spacing: 0.02em;
 }
 .wayfind--compact button { pointer-events: auto; }
-.wayfind--compact .btn, .wayfind--compact .btn--ghost {
-  flex: none; min-height: 44px; padding: 6px 18px; font-size: var(--s-sm); font-weight: 700; white-space: nowrap;
-  background: var(--hud-green); color: var(--hud-green-ink); border: 0;
-  box-shadow: 0 0 12px rgba(60, 245, 122, 0.45);
+.wayfind--compact .btn, .wayfind--compact .btn--ghost, .wayfind__x {
+  flex: none; min-height: 44px; padding: 4px 18px; border-radius: 999px; cursor: pointer;
+  font: inherit; font-size: var(--s-sm); font-weight: 500; letter-spacing: 0.03em; line-height: 1; white-space: nowrap;
+  background: transparent; color: var(--hud-green); text-shadow: inherit;
+  border: 1.5px solid var(--hud-green);
+  box-shadow: 0 0 8px var(--hud-glow), inset 0 0 6px rgba(60, 245, 122, 0.2);
+  filter: drop-shadow(0 0 0.5px var(--hud-edge));
 }
-.wayfind--compact .btn--ghost, .wayfind__x {
-  background: rgba(0, 30, 15, 0.35); color: var(--hud-green); border: 2px solid var(--hud-green);
-  box-shadow: 0 0 10px rgba(60, 245, 122, 0.35);
-}
-.wayfind__x {
-  flex: none; width: 44px; height: 44px; border-radius: 50%;
-  font: inherit; font-size: 26px; line-height: 1; cursor: pointer;
-}
-.wayfind--compact button:focus-visible { outline: 2px solid var(--hud-green); outline-offset: 3px; }
+.wayfind__x { width: 44px; padding: 0; font-size: 24px; font-weight: 300; }
+.wayfind--compact .btn:active, .wayfind__x:active { transform: scale(0.96); background: rgba(60, 245, 122, 0.18); }
+.wayfind--compact button:focus-visible { outline: 1.5px solid var(--hud-green); outline-offset: 3px; }
 
 .artcard {
   position: absolute; left: 50%; transform: translateX(-50%);
