@@ -246,6 +246,8 @@ async function onStart() {
   if (!choice) return;
   settings.mode = choice.mode;
   gate.leave();
+  // từ đây là màn hình camera: giao diện kiểu kính Rokid (màn hình cổng giữ màu chủ đề)
+  document.body.classList.add('cam');
   hud = new Hud(ui, settings, handlers);
   hud.artHandlers = {
     inspect: () => artViewer.inspect(),

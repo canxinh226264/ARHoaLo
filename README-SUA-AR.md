@@ -61,6 +61,7 @@ Chế độ **Ngoài cổng** dùng chung dải sáng này: đã bỏ tuyến c�
 
 ## Giao diện camera
 
+- **Kiểu kính Rokid:** toàn bộ màn hình camera (trong hành lang, ngoài cổng, AR nâng cao) dùng một màu xanh lá sáng, nét viền mảnh phát sáng, không khối màu đặc: nút tròn, nút chụp, chip, dòng dẫn đường, menu thả xuống, thẻ panel/hiện vật, thông báo, hướng dẫn, hỏi đáp, các tấm trượt và bản đồ nhỏ (nền bản đồ nhuộm xanh trên nền tối). Thẻ và tấm trượt nhiều chữ có nền kính tối để đọc được. Màn hình cổng và tấm xin quyền vẫn giữ màu chủ đề vàng cam / xanh cobalt / kem. Kiểu này nằm trong khối `body.cam` cuối `source/src/ui/styles.css`.
 - **Góc trên bên phải:** nút cài đặt (bánh răng) mở menu thả xuống gồm English/Tiếng Việt, Xem hướng dẫn và Trợ giúp; chạm ra ngoài hoặc bấm Esc là đóng. Các mục khác (chế độ đọc, mật độ hoa, âm thanh, tiết kiệm pin, giảm chuyển động, khung hành lang, căn hướng, đứng trước panel, dẫn đường thử nghiệm, đặt lại sàn, thoát AR nâng cao) đã bỏ; app dùng giá trị mặc định. Thoát AR nâng cao bằng nút Quay lại của điện thoại.
 - Ngay dưới là nút đổi chế độ chỉ có icon: ghim bản đồ = sang Ngoài cổng, cửa = vào Trong hành lang. Đổi xong có thông báo ngắn tên chế độ.
 - **Mini map** ngoài cổng nằm sát mép trên, ngang với nút cài đặt.
