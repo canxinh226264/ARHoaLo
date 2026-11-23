@@ -1,5 +1,6 @@
 import { t, getLang } from './i18n';
 import { el } from './screens';
+import { icons } from './icons';
 import { speak, stopSpeaking, tts } from './speech';
 import { askGuide, buildContext, type AskItem, type AskTurn, type AskError } from '../core/ask-service';
 
@@ -94,15 +95,15 @@ export class AskPanel {
       <p class="fine ask__note">${t('askNote')}</p>
       ${cur ? `<p class="ask__about">${t('askAboutNow')} <b>${esc(vi ? cur.titleVi : cur.titleEn)}</b></p>` : ''}
       <div class="ask__log" aria-live="polite">${this.log
-        .map((m) => `<div class="ask__msg ask__msg--${m.who}">${m.photo ? '📷 ' : ''}${esc(m.text)}${
-          m.who === 'bot' && canSpeak ? ` <button class="ask__say" type="button" data-say aria-label="${t('askSpeak')}">🔊</button>` : ''
+        .map((m) => `<div class="ask__msg ask__msg--${m.who}">${m.photo ? `<span class="ask__ph">${icons.camera}</span>` : ''}${esc(m.text)}${
+          m.who === 'bot' && canSpeak ? ` <button class="ask__say" type="button" data-say aria-label="${t('askSpeak')}">${icons.speaker}</button>` : ''
         }</div>`)
         .join('')}${this.busy ? `<div class="ask__msg ask__msg--bot ask__typing">${t('askThinking')}</div>` : ''}</div>
       <div class="ask__chips">${this.suggestions().map((s) => `<button class="ask__chip" type="button" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>
       <form class="ask__bar">
         <input class="ask__input" type="text" enterkeyhint="send" maxlength="300" placeholder="${t('askPlaceholder')}" aria-label="${t('askPlaceholder')}" ${this.busy ? 'disabled' : ''}/>
-        ${canMic ? `<button class="ask__icon" type="button" data-mic aria-label="${t('askMic')}" title="${t('askMic')}">🎤</button>` : ''}
-        <button class="ask__icon" type="button" data-photo aria-pressed="${this.withPhoto}" aria-label="${t('askPhoto')}" title="${t('askPhoto')}">📷</button>
+        ${canMic ? `<button class="ask__icon" type="button" data-mic aria-label="${t('askMic')}" title="${t('askMic')}">${icons.mic}</button>` : ''}
+        <button class="ask__icon" type="button" data-photo aria-pressed="${this.withPhoto}" aria-label="${t('askPhoto')}" title="${t('askPhoto')}">${icons.camera}</button>
         <button class="btn ask__send" type="submit" ${this.busy ? 'disabled' : ''}>${t('askSend')}</button>
       </form>`;
     const logEl = sh.querySelector<HTMLElement>('.ask__log')!;

@@ -283,38 +283,22 @@ body.no-camera {
 .wayfind .row { display: flex; justify-content: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .wayfind .btn { font-size: var(--s-body); min-height: 44px; padding: 6px 18px; }
 .wayfind .btn--ghost { min-height: 44px; }
-/*
- * dẫn đường kiểu màn hình kính Rokid: một màu xanh lá, chỉ có nét mảnh và chữ phát sáng,
- * không khối màu đặc, không khung. Viền tối 1px ở mép nét và chữ (không phải nền)
- * để vẫn đọc được trên trời sáng.
- */
+/* dẫn đường: một dòng gọn, không khung, không nền dưới chữ; màu và nét theo khối "kiểu kính Rokid" cuối file */
 .wayfind.wayfind--compact {
-  --hud-green: #3cf57a;
-  --hud-edge: rgba(0, 30, 15, 0.85);
-  --hud-glow: rgba(60, 245, 122, 0.45);
   display: flex; align-items: center; justify-content: center; gap: 10px;
   width: max-content; max-width: calc(100% - 28px); padding: 0; border-radius: 0;
-  background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: none; box-shadow: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
   text-align: left; pointer-events: none;
-  color: var(--hud-green);
-  text-shadow: 0 0 1px var(--hud-edge), 0 1px 1px rgba(0, 30, 15, 0.5), 0 0 8px var(--hud-glow);
 }
 .wayfind--compact .wayfind__text {
-  flex: 0 1 auto; min-width: 0; color: var(--hud-green);
+  flex: 0 1 auto; min-width: 0; color: var(--hud-green); text-shadow: var(--hud-text-shadow);
   font-size: 19px; font-weight: 500; line-height: 1.25; letter-spacing: 0.02em;
 }
 .wayfind--compact button { pointer-events: auto; }
-.wayfind--compact .btn, .wayfind--compact .btn--ghost, .wayfind__x {
-  flex: none; min-height: 44px; padding: 4px 18px; border-radius: 999px; cursor: pointer;
-  font: inherit; font-size: var(--s-sm); font-weight: 500; letter-spacing: 0.03em; line-height: 1; white-space: nowrap;
-  background: transparent; color: var(--hud-green); text-shadow: inherit;
-  border: 1.5px solid var(--hud-green);
-  box-shadow: 0 0 8px var(--hud-glow), inset 0 0 6px rgba(60, 245, 122, 0.2);
-  filter: drop-shadow(0 0 0.5px var(--hud-edge));
+.wayfind--compact .btn, .wayfind__x {
+  flex: none; min-height: 44px; padding: 4px 18px; font-size: var(--s-sm); line-height: 1; white-space: nowrap;
 }
-.wayfind__x { width: 44px; padding: 0; font-size: 24px; font-weight: 300; }
-.wayfind--compact .btn:active, .wayfind__x:active { transform: scale(0.96); background: rgba(60, 245, 122, 0.18); }
-.wayfind--compact button:focus-visible { outline: 1.5px solid var(--hud-green); outline-offset: 3px; }
+.wayfind__x { width: 44px; padding: 0; border-radius: 50%; font: inherit; font-size: 24px; font-weight: 300; line-height: 1; cursor: pointer; }
 
 .artcard {
   position: absolute; left: 50%; transform: translateX(-50%);
@@ -380,6 +364,106 @@ input[type='range'] { width: 46%; accent-color: var(--cobalt); }
   .gate__sign { aspect-ratio: auto; height: min(72svh, 560px); width: min(56vw, 380px); }
   .gate__blossom { height: min(80svh, 640px); left: calc(50% - min(48vw, 420px)); }
 }
+
+/* ================= màn hình camera kiểu kính Rokid =================
+ * Chỉ áp dụng sau khi rời màn hình cổng (body.cam), ở mọi chế độ: trong hành lang, ngoài cổng, AR nâng cao.
+ * Màn hình cổng và tấm xin quyền vẫn giữ màu chủ đề vàng cam / xanh cobalt / kem.
+ * Một màu xanh lá, nét mảnh phát sáng, không khối màu đặc. Nút và chữ nằm thẳng trên camera có
+ * viền tối 1px ở mép (không phải nền) để đọc được trên trời sáng; thẻ nhiều chữ dùng nền kính tối.
+ */
+body.cam {
+  --hud-green: #3cf57a;
+  --hud-text: #c4ffd8; /* chữ dài trên nền kính tối: xanh nhạt cho đỡ mỏi mắt */
+  --hud-dim: rgba(60, 245, 122, 0.55);
+  --hud-faint: rgba(60, 245, 122, 0.2);
+  --hud-edge: rgba(0, 30, 15, 0.85);
+  --hud-glow: rgba(60, 245, 122, 0.45);
+  --hud-glass: rgba(3, 16, 9, 0.84);
+  --hud-text-shadow: 0 0 1px var(--hud-edge), 0 1px 1px rgba(0, 30, 15, 0.5), 0 0 8px var(--hud-glow);
+  --hud-stroke-glow: 0 0 8px var(--hud-glow), inset 0 0 6px rgba(60, 245, 122, 0.2);
+}
+body.cam.no-camera { background: radial-gradient(120% 80% at 50% 10%, #0f2419 0%, #06140c 60%, #020805 100%); }
+body.cam :focus-visible { outline: 1.5px solid var(--hud-green); outline-offset: 3px; }
+
+/* nút: chỉ có nét viền mảnh phát sáng, trong suốt */
+body.cam .btn, body.cam .round, body.cam .chip, body.cam .wayfind__x {
+  background: transparent; color: var(--hud-green); border: 1.5px solid var(--hud-green);
+  box-shadow: var(--hud-stroke-glow); text-shadow: var(--hud-text-shadow);
+  font-weight: 500; letter-spacing: 0.03em;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.cam .btn, body.cam .wayfind__x { filter: drop-shadow(0 0 0.5px var(--hud-edge)); }
+body.cam .btn--ghost { border-color: var(--hud-dim); box-shadow: none; }
+body.cam .btn small { opacity: 0.75; }
+body.cam .btn[disabled] { opacity: 0.45; }
+body.cam .btn:active, body.cam .round:active, body.cam .wayfind__x:active { background: var(--hud-faint); }
+body.cam .round[aria-pressed='true'], body.cam .round--top[aria-expanded='true'], body.cam .chip--hand.hold {
+  background: var(--hud-faint); color: var(--hud-green);
+}
+body.cam .round svg, body.cam .chip svg { filter: drop-shadow(0 0 1px var(--hud-edge)) drop-shadow(0 0 3px var(--hud-glow)); }
+body.cam .round--sm { box-shadow: none; }
+body.cam .artcard .round--sm:not([aria-pressed='true']) { background: transparent; border: 1.5px solid var(--hud-dim); }
+
+/* nút chụp: vòng ngoài và vòng trong đều là nét mảnh */
+body.cam .shutter {
+  border: 2px solid var(--hud-green); background: transparent;
+  box-shadow: 0 0 10px var(--hud-glow), inset 0 0 8px rgba(60, 245, 122, 0.2);
+  filter: drop-shadow(0 0 0.5px var(--hud-edge));
+}
+body.cam .shutter::after {
+  width: 54px; height: 54px; background: rgba(60, 245, 122, 0.12);
+  border: 1.5px solid var(--hud-green); box-shadow: 0 0 8px var(--hud-glow);
+}
+body.cam .shutter:active::after { background: rgba(60, 245, 122, 0.35); }
+
+/* menu thả xuống, thẻ panel/hiện vật, thông báo, hướng dẫn, tấm trượt: kính tối, viền xanh mảnh */
+body.cam .dropdown, body.cam .artcard, body.cam .toast, body.cam .ob, body.cam .sheet {
+  background: var(--hud-glass); color: var(--hud-green);
+  border: 1px solid var(--hud-dim); box-shadow: 0 0 16px rgba(60, 245, 122, 0.22);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.cam .dropdown__item svg { filter: drop-shadow(0 0 3px var(--hud-glow)); }
+body.cam .dropdown__item:hover, body.cam .dropdown__item:focus-visible { background: rgba(60, 245, 122, 0.12); }
+body.cam .dropdown__item:active { background: var(--hud-faint); }
+body.cam .artcard strong, body.cam .sheet h2 { color: var(--hud-green); letter-spacing: 0.02em; }
+body.cam .artcard .en, body.cam .artcard p, body.cam .sheet p, body.cam .ob p { color: var(--hud-text); }
+body.cam .artcard .hint, body.cam .sheet .fine { color: var(--hud-text); opacity: 0.7; }
+body.cam .toast { color: var(--hud-text); }
+body.cam .toast.warn { color: var(--hud-green); border: 1.5px solid var(--hud-green); }
+body.cam .sheet-backdrop { background: rgba(0, 8, 4, 0.45); }
+body.cam .sheet { border-bottom: 0; }
+/* tấm trượt và hướng dẫn nằm chồng lên nút: nền kính đậm hơn để không thấy nút phía sau */
+body.cam .sheet, body.cam .ob { background: rgba(3, 16, 9, 0.93); }
+body.cam .link { color: var(--hud-green); }
+body.cam .opt { border-top-color: var(--hud-faint); }
+body.cam .sheet input { background: transparent; color: var(--hud-green); border: 1.5px solid var(--hud-dim); border-radius: 10px; }
+body.cam .photo { border: 1px solid var(--hud-dim); box-shadow: none; }
+
+/* hướng dẫn: minh hoạ chỉ còn nét xanh */
+body.cam .ob svg { filter: drop-shadow(0 0 3px var(--hud-glow)); }
+body.cam .ob svg * { stroke: var(--hud-green); fill: none; }
+body.cam .ob__dots i { background: var(--hud-faint); }
+body.cam .ob__dots i.on { background: var(--hud-green); }
+
+/* hỏi đáp */
+.ask__icon { display: grid; place-items: center; }
+.ask__icon svg { width: 21px; height: 21px; }
+.ask__say { vertical-align: middle; line-height: 0; }
+.ask__say svg, .ask__ph svg { width: 17px; height: 17px; vertical-align: -3px; }
+.ask__ph { margin-right: 4px; }
+body.cam .ask__x, body.cam .ask__say { color: var(--hud-green); }
+body.cam .ask__msg--me { background: rgba(60, 245, 122, 0.12); color: var(--hud-green); border: 1px solid var(--hud-green); }
+body.cam .ask__msg--bot { background: transparent; color: var(--hud-text); border: 1px solid var(--hud-dim); }
+body.cam .ask__msg--err { background: transparent; color: var(--hud-green); border: 1px dashed var(--hud-green); }
+body.cam .ask__chip { color: var(--hud-green); border-color: var(--hud-dim); }
+body.cam .ask__input { background: transparent; color: var(--hud-green); border-color: var(--hud-dim); }
+body.cam .ask__input::placeholder { color: var(--hud-green); opacity: 0.5; }
+body.cam .ask__icon { background: transparent; color: var(--hud-green); border-color: var(--hud-dim); }
+body.cam .ask__icon[aria-pressed='true'], body.cam .ask__icon.on { background: var(--hud-faint); border-color: var(--hud-green); }
+
+/* bản đồ nhỏ: nền tối, viền xanh mảnh (màu bản đồ vẽ trong minimap.ts) */
+body.cam .minimap { border: 1.5px solid var(--hud-green); background: #04100a; box-shadow: 0 0 12px var(--hud-glow); }
+body.cam .minimap__credit { color: var(--hud-green); background: rgba(3, 16, 9, 0.75); }
 
 /* Trong phiên AR, làm mờ nền phía sau nút phải tính lại trên camera mỗi khung hình. */
 body.xr .chip, body.xr .round, body.xr .wayfind, body.xr .artcard, body.xr .toast, body.xr .dropdown { -webkit-backdrop-filter: none; backdrop-filter: none; }
